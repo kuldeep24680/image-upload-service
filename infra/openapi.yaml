@@ -1,0 +1,56 @@
+openapi: 3.0.0
+info:
+  title: image upload service
+  version: 1.0.0
+  description: image upload and storage service using aws lambda, s3, dynamodb
+
+paths:
+  /images:
+    post:
+      summary: upload image
+      parameters:
+        - name: user_id
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "201":
+          description: image uploaded
+
+    get:
+      summary: list images
+      parameters:
+        - name: user_id
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: list of images
+
+  /images/{image_id}:
+    get:
+      summary: view/download image
+      parameters:
+        - name: image_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: presigned url
+
+    delete:
+      summary: delete image
+      parameters:
+        - name: image_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: deleted

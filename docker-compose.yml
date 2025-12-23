@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  localstack:
+    image: localstack/localstack:latest
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3,dynamodb,lambda,apigateway
+      - DEBUG=1
+      - AWS_DEFAULT_REGION=ap-south-1
+    volumes:
+      - ./infra:/etc/localstack/init/ready.d

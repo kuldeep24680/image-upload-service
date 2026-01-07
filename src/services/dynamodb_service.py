@@ -4,7 +4,6 @@ from boto3.dynamodb.conditions import Key
 
 dynamodb = boto3.resource(
     "dynamodb",
-    endpoint_url=AWS_ENDPOINT,
     region_name=REGION,
 )
 
@@ -30,8 +29,14 @@ def query_by_user(user_id: str, limit=10, last_key=None):
     return response
 
 
-def get_image(image_id: str):
-    response = table.get_item(Key={"image_id": image_id})
+# def get_image(image_id: str):
+#     response = table.get_item(Key={"image_id": image_id})
+#     return response.get("Item")
+
+def get_image(image_id):
+    response = table.get_item(
+        Key={"image_id": str(image_id)}  # ensure STRING
+    )
     return response.get("Item")
 
 

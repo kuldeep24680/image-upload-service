@@ -1,7 +1,7 @@
 import os
 
-AWS_ENDPOINT = os.getenv("AWS_ENDPOINT", "http://localhost:4566")
+AWS_ENDPOINT = os.getenv("AWS_ENDPOINT", None)
 REGION = "ap-south-1"
 
-S3_BUCKET = "image-bucket"
-DYNAMO_TABLE = "images"
+S3_BUCKET = "image-bucket2408"
+DYNAMO_TABLE = "images_metadata"

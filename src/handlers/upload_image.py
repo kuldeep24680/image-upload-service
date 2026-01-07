@@ -14,7 +14,8 @@ def handler(event, context):
 
         file_bytes = body  # simplified for assignment
         content_type = event["headers"].get("content-type", "image/jpeg")
-        user_id = event["queryStringParameters"]["user_id"]
+        user_id = body["user_id"]
+        # user_id = event["queryStringParameters"]["user_id"]
 
         image_id = str(uuid.uuid4())
         s3_key = f"images/{image_id}"

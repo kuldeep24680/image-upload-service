@@ -4,7 +4,11 @@ from src.utils.response import response
 
 def handler(event, context):
     try:
-        image_id = event["pathParameters"]["image_id"]
+        path_params = event.get("pathParameters") or {}
+        image_id = path_params.get("id")
+
+        if not image_id:
+            return response(400, {"error": "image_id path parameter missing"})
 
         item = get_image(image_id)
         if not item or item.get("is_deleted"):

@@ -4,7 +4,8 @@ from src.utils.response import response
 
 def handler(event, context):
     try:
-        image_id = event["pathParameters"]["image_id"]
+        path_params = event.get("pathParameters") or {}
+        image_id = path_params.get("id")
 
         item = get_image(image_id)
 

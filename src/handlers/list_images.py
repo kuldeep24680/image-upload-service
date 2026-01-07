@@ -6,8 +6,8 @@ def handler(event, context):
         params = event.get("queryStringParameters") or {}
         user_id = params.get("user_id")
 
-        if not user_id:
-            return response(400, {"error": "user_id is required"})
+        # if not user_id:
+        #     return response(400, {"error": "user_id is required"})
 
         limit = int(params.get("limit", 10))
         last_key = params.get("last_key")
